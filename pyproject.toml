@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "image-edit-skill"
+version = "0.1.0"
+description = "Photo derivatives, film XMP metadata, and Immich-to-NAS workflows"
+requires-python = ">=3.11"
+dependencies = ["Pillow>=11,<14", "lxml>=5.4,<7"]
+
+[project.optional-dependencies]
+raw = [
+    "rawpy>=0.25.1,<0.26; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "rawpy>=0.26,<1; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+]
+
+[project.scripts]
+image-edit = "image_edit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
